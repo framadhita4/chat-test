@@ -37,7 +37,7 @@ export function FloatingLauncherButton({
         "fixed bottom-5 z-40 h-12 rounded-full shadow-lg ring-1 ring-black/10 transition-all duration-200 hover:scale-105 active:scale-95 dark:ring-white/15",
         isLeft ? "left-5" : "right-5",
         label && !isOpen ? "gap-2 px-4" : "w-12 px-0",
-        className
+        className,
       )}
       onClick={onClick}
       type="button"
@@ -69,7 +69,7 @@ export function FloatingLauncherButton({
  */
 export function getFloatingPanelClassName(
   isOpen: boolean,
-  position: FloatingPosition = "bottom-right"
+  position: FloatingPosition = "bottom-right",
 ) {
   const isLeft = position === "bottom-left";
 
@@ -80,12 +80,14 @@ export function getFloatingPanelClassName(
       : "origin-bottom-right sm:left-auto sm:right-5 sm:w-[410px]",
     isOpen
       ? "visible translate-y-0 scale-100 opacity-100"
-      : "pointer-events-none invisible translate-y-3 scale-95 opacity-0"
+      : "pointer-events-none invisible translate-y-3 scale-95 opacity-0",
   );
 }
 
-export interface FloatingChatWidgetProps
-  extends Omit<ChatWorkspaceProps, "onClose"> {
+export interface FloatingChatWidgetProps extends Omit<
+  ChatWorkspaceProps,
+  "onClose"
+> {
   /** Initial open state when uncontrolled (default: false) */
   defaultOpen?: boolean;
   /** Controlled open state */
@@ -124,7 +126,7 @@ export function FloatingChatWidget({
       }
       onOpenChange?.(resolved);
     },
-    [isControlled, isOpen, onOpenChange]
+    [isControlled, isOpen, onOpenChange],
   );
 
   useEffect(() => {
@@ -142,13 +144,13 @@ export function FloatingChatWidget({
     <TooltipProvider>
       <div
         aria-hidden={!isOpen}
-        className={cn(getFloatingPanelClassName(isOpen, position), panelClassName)}
+        className={cn(
+          getFloatingPanelClassName(isOpen, position),
+          panelClassName,
+        )}
         inert={!isOpen || undefined}
       >
-        <ChatWorkspace
-          {...chatProps}
-          onClose={() => setIsOpen(false)}
-        />
+        <ChatWorkspace {...chatProps} onClose={() => setIsOpen(false)} />
       </div>
 
       <FloatingLauncherButton
